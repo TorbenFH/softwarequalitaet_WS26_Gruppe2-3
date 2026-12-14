@@ -17,74 +17,48 @@ TDD-Prozess: RED → GREEN → REFACTOR → wiederholen!
 Autorschaft dokumentieren: Wer hat welchen TDD-Schritt gemacht?
 """
 
+
 import pytest
+
+from ..Code.string_calculator_kata import add
+
 
 # TODO: Team B - Import nach erster Implementierung:
 # from ..Code.string_calculator_kata import add
 
 
-class TestStringCalculatorTDD:
-    """
-    TODO: Team B - Entwickelt String Calculator mit TDD!
+class TestStringCalculatorBasics:
+    def test_empty_string_returns_zero(self):
+        assert add("") == 0
 
-    Tipps:
-    - Startet mit dem einfachsten Test
-    - Schreibt minimalen Code zum Bestehen
-    - Refaktoriert wenn nötig
-    - Ein Test nach dem anderen!
-    """
+    def test_single_number(self):
+        assert add("1") == 1
 
-    def test_placeholder_start_here(self):
-        """
-        TODO: Team B - Ersetzt diesen Placeholder durch euren ersten TDD-Test!
+    def test_two_numbers_with_comma(self):
+        assert add("1,2") == 3
 
-        Ideen für den ersten Test:
-        - Was ist das einfachste Verhalten?
-        - add("") sollte was zurückgeben?
+    def test_any_amount_of_numbers(self):
+        assert add("1,2,3,4") == 10
 
-        TDD-Autor: [Name und Zeit]
-        """
-        # TODO: Euer erster TDD-Test hier
-        assert True, "Placeholder - startet hier mit TDD!"
-
-        # Beispiel-Idee (entfernt nach eigenem Test):
-        # assert add("") == 0
+    def test_newline_as_separator(self):
+        assert add("1\n2,3") == 6
 
 
-class TestStringCalculatorErweitert:
-    """
-    TODO: Team B - Erweiterte Tests, wenn Basis funktioniert
-    """
+class TestStringCalculatorDelimiter:
+    def test_custom_delimiter_as_parameter(self):
+        assert add("1;2;3", ";") == 6
 
-    def test_placeholder_extended_tests(self):
-        """
-        TODO: Team B - Entwickelt weitere Tests für String Calculator
-
-        Ideen:
-        - Custom Delimiters testen
-        - Edge Cases (negative Zahlen, große Zahlen)
-        - Parametrisierte Tests (@pytest.mark.parametrize)
-        - Fehlerbehandlung (ungültige Eingaben)
-        """
-        # TODO: Erweiterte Tests hier
-        assert True, "TODO: Erweiterte String Calculator-Tests implementieren"
+    def test_custom_delimiter_with_newline(self):
+        assert add("1;2\n3", ";") == 6
 
 
-# TODO: Team B - Optional: TDD-Protokoll
-"""
-TDD-Fortschritt dokumentieren:
+class TestStringCalculatorEdgeCases:
+    def test_negative_numbers_raise_value_error(self):
+        with pytest.raises(ValueError) as error:
+            add("1,-2,3,-4")
+        assert "-2" in str(error.value)
+        assert "-4" in str(error.value)
 
-Test 1: [Was getestet] - Autor: [Name] - Zeit: [Zeit]
-Implementation 1: [Minimale Lösung] - Zeit: [Zeit]
-
-Test 2: [Was getestet] - Autor: [Name] - Zeit: [Zeit]  
-Refactoring: [Was geändert] - Zeit: [Zeit]
-
-[Weiter dokumentieren...]
-
-Erkenntnisse:
-- Was war überraschend?
-- Wo musstet ihr refaktorieren?
-- Welche Tests brachten neue Herausforderungen?
-- Unterschiede zu FizzBuzz?
-"""
+    def test_numbers_greater_than_1000_are_ignored(self):
+        assert add("2,1001") == 2
+        assert add("2,1000") == 1002
