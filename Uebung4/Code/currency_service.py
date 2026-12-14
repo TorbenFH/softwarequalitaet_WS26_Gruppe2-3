@@ -1,3 +1,5 @@
+# BNFT, TMMH
+
 """
 Implementierung: Currency-API Service
 =====================================

@@ -1,3 +1,5 @@
+# BNFT, TMMH
+
 """
 TDD-Template für String Calculator Kata
 =======================================
